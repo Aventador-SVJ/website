@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ラーメンBOSS - メニュー一覧</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-black font-sans">
+
+  <!-- ヘッダー -->
+  <header class="bg-black text-white p-6">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">ラーメンBOSS</h1>
+      <a href="index.html" class="text-red-400 hover:text-red-600 underline">← トップへ戻る</a>
+    </div>
+  </header>
+
+  <!-- メニュー一覧 -->
+  <main class="py-16 px-4 max-w-6xl mx-auto">
+    <h2 class="text-4xl font-bold text-center mb-12">メニュー一覧</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- メニュー1 -->
+      <div class="border rounded-lg shadow-md overflow-hidden">
+        <img src="img/syoyu.jpg" alt="BOSS醤油" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold">BOSS醤油</h3>
+          <p class="text-gray-600 mt-2">煮干し×鶏ガラの濃厚スープ。</p>
+          <p class="font-bold mt-2">¥850</p>
+        </div>
+      </div>
+
+      <!-- メニュー2 -->
+      <div class="border rounded-lg shadow-md overflow-hidden">
+        <img src="img/miso.jpg" alt="味噌BOSS" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold">特製味噌BOSS</h3>
+          <p class="text-gray-600 mt-2">自家製味噌のコク深い味わい。</p>
+          <p class="font-bold mt-2">¥950</p>
+        </div>
+      </div>
+
+      <!-- メニュー3 -->
+      <div class="border rounded-lg shadow-md overflow-hidden">
+        <img src="img/kara.jpg" alt="辛BOSS" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold">辛BOSSラーメン</h3>
+          <p class="text-gray-600 mt-2">刺激的な旨辛スープ。</p>
+          <p class="font-bold mt-2">¥900</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ラーメンBOSS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .opacity-0 {
+      opacity: 0;
+    }
+    .opacity-100 {
+      opacity: 1;
+      transition: opacity 1s ease-in-out;
+    }
+    .slide-in {
+      animation: slideIn 0.6s forwards;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .line-grow {
+      height: 4px;
+      background: white;
+      animation: growLine 1.8s ease forwards;
+    }
+    @keyframes growLine {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white font-sans">
+
+  <!-- ヒーローセクション（最初から表示） -->
+  <section id="hero" class="relative h-screen bg-cover bg-center transition-all duration-1000" style="background-image: url('img/syoyu.jpg');">
+    <div class="absolute inset-0 bg-black bg-opacity-60 flex flex-col items-center justify-center text-center px-4 z-10">
+      <h1 class="text-5xl md:text-6xl font-extrabold mb-6">ラーメンBOSS</h1>
+      <p class="text-xl md:text-2xl mb-4">一杯で黙らせる。</p>
+      <a href="#menu" class="mt-4 inline-block bg-red-600 text-white py-3 px-6 rounded-full text-lg hover:bg-red-700 transition">メニューを見る</a>
+    </div>
+  </section>
+
+  <!-- オーバーレイアニメーション -->
+  <div id="intro" class="absolute inset-0 bg-black z-50 flex items-center justify-center flex-col transition-opacity duration-1000">
+    <div class="flex space-x-4 mb-6">
+      <img id="img1" src="img/syoyu.jpg" class="w-28 h-28 object-cover opacity-0" />
+      <img id="img2" src="img/miso.jpg" class="w-28 h-28 object-cover opacity-0" />
+      <img id="img3" src="img/kara.jpg" class="w-28 h-28 object-cover opacity-0" />
+    </div>
+    <div class="w-[300px] mb-8">
+      <div id="line" class="opacity-0"></div>
+    </div>
+    <h1 id="text1" class="text-5xl md:text-6xl font-extrabold mb-6 opacity-0 text-white">ラーメン</h1>
+    <h1 id="text2" class="text-5xl md:text-6xl font-extrabold opacity-0 text-white">BOSS</h1>
+  </div>
+
+  <!-- メニューセクション -->
+  <section id="menu" class="bg-white text-black py-16 px-4">
+    <h2 class="text-4xl font-bold text-center mb-12">メニュー</h2>
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div class="bg-gray-100 rounded-lg shadow-lg overflow-hidden">
+        <img src="img/syoyu.jpg" alt="ラーメン1" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">BOSS醤油</h3>
+          <p class="mb-2">煮干し×鶏ガラの濃厚スープ。</p>
+          <p class="text-lg font-bold">¥850</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 rounded-lg shadow-lg overflow-hidden">
+        <img src="img/miso.jpg" alt="ラーメン2" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">特製味噌BOSS</h3>
+          <p class="mb-2">コク深い自家製味噌をブレンド。</p>
+          <p class="text-lg font-bold">¥950</p>
+        </div>
+      </div>
+      <div class="bg-gray-100 rounded-lg shadow-lg overflow-hidden">
+        <img src="img/kara.jpg" alt="ラーメン3" class="w-full h-56 object-cover">
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold mb-2">辛BOSSラーメン</h3>
+          <p class="mb-2">刺激的な辛さと旨味の融合。</p>
+          <p class="text-lg font-bold">¥900</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="text-center mt-10">
+    <a href="menu.html" class="inline-block bg-red-600 text-white py-3 px-6 rounded-full text-lg hover:bg-red-700 transition">
+      メニュー一覧を見る
+    </a>
+  </div>
+
+  <!-- 店舗情報セクション -->
+  <section class="bg-black text-white py-16 px-4">
+    <h2 class="text-4xl font-bold text-center mb-8">店舗情報</h2>
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <p>📍 新潟県新潟市中央区○○○（仮住所）</p>
+      <p>🕒 営業時間：11:00〜15:00／17:30〜21:00</p>
+      <p>🛑 定休日：火曜日</p>
+      <p>📞 電話予約：<a href="tel:025-000-0000" class="underline text-red-400 hover:text-red-600">025-000-0000</a></p>
+      <p>📲 LINE予約：<a href="#" class="underline text-green-400 hover:text-green-600">LINE公式アカウント</a></p>
+    </div>
+
+    <div class="mt-10 max-w-4xl mx-auto">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3162.840011108899!2d139.036!3d37.910!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5ff5a97a9a29b4c9%3A0x6d58f6d5e0f03a63!2z5paw5a6_56aP5bCP6aeF!5e0!3m2!1sja!2sjp!4v1710000000000" 
+        width="100%" 
+        height="400" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <!-- SNS・お知らせ・お問い合わせ -->
+  <section class="bg-white text-black py-16 px-4">
+    <div class="max-w-4xl mx-auto space-y-12">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold mb-4">SNSで最新情報をチェック</h2>
+        <div class="flex justify-center space-x-6">
+          <a href="#" class="text-blue-500 hover:underline">Instagram</a>
+          <a href="#" class="text-blue-500 hover:underline">Twitter</a>
+          <a href="#" class="text-green-500 hover:underline">LINE</a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-bold mb-4 text-center">お知らせ</h2>
+        <ul class="space-y-2 list-disc list-inside">
+          <li>🔥 7月限定「冷やし辛BOSS」登場！</li>
+          <li>🎉 期間限定トッピング無料キャンペーン開催中！</li>
+          <li>⚠️ 7/29（月）は臨時休業となります。</li>
+        </ul>
+      </div>
+
+      <div class="text-center">
+        <h2 class="text-3xl font-bold mb-4">お問い合わせ</h2>
+        <p>LINEまたはお電話にてご連絡ください。</p>
+        <a href="tel:025-000-0000" class="block mt-4 text-red-600 font-semibold underline">📞 025-000-0000</a>
+        <a href="#" class="block mt-2 text-green-600 font-semibold underline">📲 LINE公式アカウント</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- スライド＆アニメーション JS -->
+  <script>
+    const text1 = document.getElementById('text1');
+    const text2 = document.getElementById('text2');
+    const intro = document.getElementById('intro');
+    const hero = document.getElementById('hero');
+    const img1 = document.getElementById('img1');
+    const img2 = document.getElementById('img2');
+    const img3 = document.getElementById('img3');
+    const line = document.getElementById('line');
+    const images = ['img/syoyu.jpg', 'img/miso.jpg', 'img/kara.jpg'];
+    let current = 0;
+
+    setTimeout(() => { img1.classList.add('slide-in', 'opacity-100'); }, 200);
+    setTimeout(() => { img2.classList.add('slide-in', 'opacity-100'); }, 600);
+    setTimeout(() => { img3.classList.add('slide-in', 'opacity-100'); }, 1000);
+    setTimeout(() => {
+      line.classList.add('line-grow', 'opacity-100');
+    }, 200);
+
+    setTimeout(() => {
+      text1.classList.remove('opacity-0');
+      text1.classList.add('opacity-100');
+    }, 1600);
+    setTimeout(() => {
+      text2.classList.remove('opacity-0');
+      text2.classList.add('opacity-100');
+    }, 2400);
+
+    setTimeout(() => {
+      intro.classList.add('opacity-0');
+      setTimeout(() => { intro.style.display = 'none'; }, 1000);
+    }, 3800);
+
+    setInterval(() => {
+      current = (current + 1) % images.length;
+      hero.style.backgroundImage = `url('${images[current]}')`;
+    }, 5000);
+  </script>
+
+</body>
+</html>
